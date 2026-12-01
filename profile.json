@@ -50,15 +50,15 @@
   ],
   "experience": [
     {
-      "role": "Python Developer (E1)",
+      "role": "Data Engineer & Web scraping",
       "company": "Trailytics AI",
       "location": "Gurugram, Haryana, India (Remote)",
       "period": "August 2025 - Present",
       "highlights": [
-        "Architected and deployed scalable web scraping solutions processing 500K+ records daily using Python, Scrapy, and Selenium, improving data acquisition efficiency by 40%.",
-        "Designed and implemented distributed scraping systems using multi-threading and asynchronous operations, reducing data extraction time by 60% while maintaining 99.5% data accuracy.",
-        "Built robust error-handling and retry mechanisms to manage rate limiting, CAPTCHA, and dynamic content, achieving a 95% success rate on complex, anti-bot-protected websites.",
-        "Optimized database queries and indexing strategies in MongoDB and MySQL, reducing query execution time by 70% and improving overall system performance."
+        "Built pincode- and city-level scraping and ETL pipelines processing 500K+ daily records across e-commerce, quick-commerce, and pharmacy platforms using Python, curl_cffi, Scrapy, Playwright, and Selenium..",
+        "Automated data cleaning, deduplication, and delta-task queueing with Pandas, Redis, and Celery, cutting extraction runtime by 60% while keeping 99.5% accuracy.",
+        "Bypassed rate limits, CAPTCHAs, and TLS fingerprinting via API reverse-engineering and proxy rotation, achieving a 95% crawl success rate.",
+        "Tuned SQL queries, indexing, and batch inserts in MySQL and MongoDB on Ubuntu servers, reducing query execution time by 70%."
       ]
     },
     {
