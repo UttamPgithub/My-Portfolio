@@ -24,8 +24,10 @@ app.config["MAX_CONTENT_LENGTH"] = 50 * 1024 * 1024
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
+
 def allowed_file(filename):
     return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
+
 
 def load_profile():
     if os.path.exists(DATA_FILE):
@@ -33,13 +35,16 @@ def load_profile():
             return json.load(f)
     return {}
 
+
 def save_profile(data):
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
 
+
 @app.context_processor
 def inject_profile():
     return dict(profile=load_profile())
+
 
 def login_required(f):
     @wraps(f)
@@ -49,6 +54,7 @@ def login_required(f):
         return f(*args, **kwargs)
     return decorated_function
 
+
 # ==================== PUBLIC ROUTES ====================
 
 @app.route("/")
@@ -56,30 +62,36 @@ def login_required(f):
 def home():
     return render_template("index.html")
 
+
 @app.route("/projects")
 @app.route("/projects.html")
 def projects():
     return render_template("projects.html")
+
 
 @app.route("/skills")
 @app.route("/skills.html")
 def skills():
     return render_template("skills.html")
 
+
 @app.route("/experience")
 @app.route("/experience.html")
 def experience():
     return render_template("experience.html")
+
 
 @app.route("/education")
 @app.route("/education.html")
 def education():
     return render_template("education.html")
 
+
 @app.route("/contact")
 @app.route("/contact.html")
 def contact():
     return render_template("contact.html")
+
 
 # ==================== AUTHENTICATION & ADMIN ====================
 
@@ -101,11 +113,13 @@ def login():
 
     return render_template("login.html")
 
+
 @app.route("/logout")
 def logout():
     session.pop("is_admin", None)
     flash("You have been logged out.", "info")
     return redirect(url_for("login"))
+
 
 @app.route("/admin", methods=["GET", "POST"])
 @login_required
@@ -119,6 +133,7 @@ def admin():
         profile["bio"] = request.form.get("bio", "").strip()
 
         # 2. Contact Details
+        profile.setdefault("contact", {})
         profile["contact"]["email"] = request.form.get("email", "").strip()
         profile["contact"]["phone"] = request.form.get("phone", "").strip()
         profile["contact"]["location"] = request.form.get("location", "").strip()
@@ -157,7 +172,6 @@ def admin():
             if i < len(uploaded_files):
                 file = uploaded_files[i]
                 if file and file.filename != "" and allowed_file(file.filename):
-                    ext = file.filename.rsplit(".", 1)[1].lower()
                     unique_name = f"{uuid.uuid4().hex[:12]}_{secure_filename(file.filename)}"
                     file.save(os.path.join(app.config["UPLOAD_FOLDER"], unique_name))
                     saved_filename = unique_name
@@ -174,13 +188,40 @@ def admin():
             })
         profile["projects"] = updated_projects
 
-        # 5. Academic Details
+        # 5. Professional Experience (NEW)
+        exp_roles = request.form.getlist("exp_role[]")
+        exp_companies = request.form.getlist("exp_company[]")
+        exp_locations = request.form.getlist("exp_location[]")
+        exp_periods = request.form.getlist("exp_period[]")
+        exp_highlights_list = request.form.getlist("exp_highlights[]")
+
+        updated_experience = []
+        for i in range(len(exp_roles)):
+            role = exp_roles[i].strip()
+            company = exp_companies[i].strip() if i < len(exp_companies) else ""
+            if not role and not company:
+                continue
+
+            highlights_raw = exp_highlights_list[i] if i < len(exp_highlights_list) else ""
+            highlights = [line.strip() for line in highlights_raw.splitlines() if line.strip()]
+
+            updated_experience.append({
+                "role": role,
+                "company": company,
+                "location": exp_locations[i].strip() if i < len(exp_locations) else "",
+                "period": exp_periods[i].strip() if i < len(exp_periods) else "",
+                "highlights": highlights
+            })
+        profile["experience"] = updated_experience
+
+        # 6. Academic Details
+        profile.setdefault("education", {})
         profile["education"]["degree"] = request.form.get("degree", "").strip()
         profile["education"]["institution"] = request.form.get("institution", "").strip()
         profile["education"]["period"] = request.form.get("education_period", "").strip()
         profile["education"]["coursework"] = request.form.get("coursework", "").strip()
 
-        # 6. Project Domains
+        # 7. Project Domains
         domains_raw = request.form.get("project_domains", "")
         profile["project_domains"] = [d.strip() for d in domains_raw.split(",") if d.strip()]
 
@@ -191,9 +232,11 @@ def admin():
     domains_str = ", ".join(profile.get("project_domains", []))
     return render_template("admin.html", profile=profile, domains_str=domains_str)
 
+
 @app.errorhandler(404)
 def page_not_found(e):
     return render_template("index.html"), 404
+
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))

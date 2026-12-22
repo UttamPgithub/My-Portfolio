@@ -216,7 +216,44 @@
             <button type="button" class="btn-add" onclick="addProjectCard()">+ Add Another Project</button>
         </div>
 
-        <!-- 4. Contact Details -->
+        <!-- 4. Professional Experience Section (NEW) -->
+        <div class="card">
+            <h3 style="margin-bottom: 0.5rem; font-size: 1.15rem;">Professional Experience</h3>
+            <div id="experience-container">
+                {% for job in profile.experience %}
+                <div class="card" style="margin-bottom: 1rem; background: rgba(13, 17, 23, 0.7); border: 1px solid var(--border-color);">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Job Role / Title</label>
+                            <input type="text" name="exp_role[]" class="form-input" value="{{ job.role }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Company</label>
+                            <input type="text" name="exp_company[]" class="form-input" value="{{ job.company }}" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" name="exp_location[]" class="form-input" value="{{ job.location }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Period (e.g. Jan 2024 - Present)</label>
+                            <input type="text" name="exp_period[]" class="form-input" value="{{ job.period }}" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Highlights / Bullet Points (One per line)</label>
+                        <textarea name="exp_highlights[]" class="form-textarea" style="min-height: 110px;" required>{{ job.highlights|join('\n') }}</textarea>
+                    </div>
+                    <button type="button" class="btn-remove" onclick="this.parentElement.remove()">Remove Experience</button>
+                </div>
+                {% endfor %}
+            </div>
+            <button type="button" class="btn-add" onclick="addExperienceCard()">+ Add Experience</button>
+        </div>
+
+        <!-- 5. Contact Details -->
         <div class="card">
             <h3 style="margin-bottom: 1rem; font-size: 1.15rem;">Contact &amp; Links</h3>
             <div class="form-row">
@@ -245,7 +282,7 @@
             </div>
         </div>
 
-        <!-- 5. Academic Details -->
+        <!-- 6. Academic Details -->
         <div class="card">
             <h3 style="margin-bottom: 1rem; font-size: 1.15rem;">Academic Details</h3>
             <div class="form-row">
@@ -270,7 +307,7 @@
             </div>
         </div>
 
-        <!-- 6. Project Domains -->
+        <!-- 7. Project Domains -->
         <div class="card">
             <h3 style="margin-bottom: 1rem; font-size: 1.15rem;">Project Domains</h3>
             <div class="form-group">
@@ -344,6 +381,41 @@
                 <input type="hidden" name="p_existing_video[]" value="">
             </div>
             <button type="button" class="btn-remove" onclick="this.parentElement.remove()">Remove Project</button>
+        `;
+        container.appendChild(div);
+    }
+
+    function addExperienceCard() {
+        const container = document.getElementById('experience-container');
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.style = 'margin-bottom: 1rem; background: rgba(13, 17, 23, 0.7); border: 1px solid var(--border-color);';
+        div.innerHTML = `
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Job Role / Title</label>
+                    <input type="text" name="exp_role[]" class="form-input" placeholder="e.g. Python Web Scraping Engineer" required>
+                </div>
+                <div class="form-group">
+                    <label>Company</label>
+                    <input type="text" name="exp_company[]" class="form-input" placeholder="e.g. Acme Data Solutions" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" name="exp_location[]" class="form-input" placeholder="e.g. Remote / Gujarat, India" required>
+                </div>
+                <div class="form-group">
+                    <label>Period (e.g. Jan 2024 - Present)</label>
+                    <input type="text" name="exp_period[]" class="form-input" placeholder="e.g. Jan 2024 - Present" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Highlights / Bullet Points (One per line)</label>
+                <textarea name="exp_highlights[]" class="form-textarea" style="min-height: 110px;" placeholder="Built Scrapy spiders handling 50k pages/day&#10;Automated MySQL bulk upserts with Python" required></textarea>
+            </div>
+            <button type="button" class="btn-remove" onclick="this.parentElement.remove()">Remove Experience</button>
         `;
         container.appendChild(div);
     }
