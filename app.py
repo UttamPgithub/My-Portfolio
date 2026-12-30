@@ -1,6 +1,7 @@
 import os
 import json
 import uuid
+from datetime import datetime
 from functools import wraps
 from flask import (
     Flask, render_template, request, redirect, url_for, session, flash
@@ -10,9 +11,9 @@ from werkzeug.utils import secure_filename
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "super-secret-key-change-this-in-production")
 
-# Credentials for Admin
-ADMIN_USERNAME = "admin"
-ADMIN_PASSWORD = "your_secure_password"
+# Credentials for Admin (use environment variables in production)
+ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "admin")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "your_secure_password")
 
 DATA_FILE = "profile.json"
 UPLOAD_FOLDER = os.path.join("static", "uploads", "videos")
@@ -43,7 +44,10 @@ def save_profile(data):
 
 @app.context_processor
 def inject_profile():
-    return dict(profile=load_profile())
+    return dict(
+        profile=load_profile(),
+        current_year=datetime.now().year
+    )
 
 
 def login_required(f):
@@ -188,7 +192,7 @@ def admin():
             })
         profile["projects"] = updated_projects
 
-        # 5. Professional Experience (NEW)
+        # 5. Professional Experience
         exp_roles = request.form.getlist("exp_role[]")
         exp_companies = request.form.getlist("exp_company[]")
         exp_locations = request.form.getlist("exp_location[]")
@@ -240,4 +244,5 @@ def page_not_found(e):
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
-    app.run(debug=True, host="0.0.0.0", port=port)
+    debug = os.environ.get("FLASK_DEBUG", "false").lower() == "true"
+    app.run(debug=debug, host="0.0.0.0", port=port)

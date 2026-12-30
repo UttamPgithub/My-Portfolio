@@ -1,7 +1,7 @@
 {
   "name": "Uttam Prajapati",
-  "title": "Python Developer",
-  "bio": "Highly skilled Python Web Scraping Developer with 3.5+ years of experience in designing, developing, and maintaining scalable web scraping solutions. Strong expertise in data extraction, automation, parsing, and data processing using tools like Scrapy, Selenium, and Playwright. Experienced in handling dynamic websites, APIs, anti-bot mechanisms, and large-scale data pipelines. Proven ability to deliver accurate and structured data solutions to support business intelligence and analytics requirements.",
+  "title": "Web Scraping Developer | Data Engineer",
+  "bio": "Highly skilled Python Web Scraping Developer with 4+ years of experience in designing, developing, and maintaining scalable web scraping solutions. Strong expertise in data extraction, automation, parsing, and data processing using tools like Scrapy, Selenium, and Playwright. Experienced in handling dynamic websites, APIs, anti-bot mechanisms, and large-scale data pipelines. Proven ability to deliver accurate and structured data solutions to support business intelligence and analytics requirements.",
   "contact": {
     "email": "uttamprajapati3000@gmail.com",
     "phone": "+91-7096991640",
@@ -10,18 +10,45 @@
     "github": "https://github.com/UttamPgithub"
   },
   "skills": {
-    "Languages": ["Python", "SQL"],
-    "Web Scraping & Automation": ["Scrapy", "Selenium", "Playwright", "Requests", "BeautifulSoup"],
-    "Data Processing": ["Pandas", "NumPy", "hashlib", "ETL Pipelines"],
-    "Databases": ["MySQL", "MongoDB"],
-    "Tools & Technologies": ["Git", "Linux"]
+    "Languages": [
+      "Python",
+      "SQL"
+    ],
+    "Web Scraping & Automation": [
+      "Scrapy",
+      "Selenium",
+      "Playwright",
+      "Requests",
+      "BeautifulSoup",
+      "Flask"
+    ],
+    "Data Processing": [
+      "Pandas",
+      "NumPy",
+      "hashlib",
+      "ETL Pipelines"
+    ],
+    "Databases": [
+      "MySQL",
+      "MongoDB"
+    ],
+    "Tools & Technologies": [
+      "Git",
+      "Linux"
+    ]
   },
   "projects": [
     {
       "title": "Scalable Multi-Source E-Commerce Scraper",
       "category": "Web Scraping & Pipelines",
       "description": "Engineered distributed crawling spiders extracting 500K+ daily product prices, variant inventories, and ratings across platforms like Amazon, Zepto, and Blinkit.",
-      "tech_stack": ["Python", "Scrapy", "Playwright", "Redis", "MySQL"],
+      "tech_stack": [
+        "Python",
+        "Scrapy",
+        "Playwright",
+        "Redis",
+        "MySQL"
+      ],
       "github": "https://github.com/UttamPgithub",
       "live_demo": "",
       "video_file": "",
@@ -31,7 +58,12 @@
       "title": "Anti-Bot Evasion & Dynamic Browser Engine",
       "category": "Automation & Security",
       "description": "Built robust headless automation bypassing Cloudflare Turnstile, perimeter TLS fingerprinting, and dynamic JavaScript rendering using customized Playwright context pools.",
-      "tech_stack": ["Playwright", "curl_cffi", "Docker", "Python"],
+      "tech_stack": [
+        "Playwright",
+        "curl_cffi",
+        "Docker",
+        "Python"
+      ],
       "github": "https://github.com/UttamPgithub",
       "live_demo": "",
       "video_file": "",
@@ -41,7 +73,13 @@
       "title": "Automated ETL & Missing Data Alert System",
       "category": "Data Engineering",
       "description": "Created automated data cleaning pipelines using Pandas and Celery workers to detect catalog schema drifts, generating automated email alerts for pipeline failures.",
-      "tech_stack": ["Python", "Pandas", "Celery", "MongoDB", "Linux"],
+      "tech_stack": [
+        "Python",
+        "Pandas",
+        "Celery",
+        "MongoDB",
+        "Linux"
+      ],
       "github": "https://github.com/UttamPgithub",
       "live_demo": "",
       "video_file": "",
