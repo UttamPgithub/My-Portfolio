@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>{% block title %}{{ profile.name }} | {{ profile.title }}{% endblock %}</title>
 
     <!-- Google Fonts -->
@@ -238,6 +238,36 @@
         }
     </style>
     {% block extra_css %}{% endblock %}
+    <style>
+        /* Phone and tablet layout. Loaded last so it overrides page styles. */
+        body { overflow-wrap: anywhere; }
+        .projects-grid, .skills-grid { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+        .video-wrapper video, .video-wrapper iframe { height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+
+        @media (max-width: 800px) {
+            .hero-split, .admin-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
+            nav#navbar-links { max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow-y: auto; }
+            .menu-toggle { min-width: 44px; min-height: 44px; }
+            .btn, .btn-add, .btn-remove, .project-btn { min-height: 44px; }
+            .project-btn { display: inline-flex; align-items: center; }
+            /* 16px stops iPhones zooming in when a field is tapped */
+            .form-input, .form-textarea { font-size: 16px; width: 100%; min-width: 0; }
+            .form-row, .skill-row { grid-template-columns: minmax(0, 1fr); }
+            .auth-box { margin: 1.5rem auto; padding: 1.5rem 1.15rem; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-actions .btn { width: 100%; }
+            .contact-links span { display: block; width: auto; }
+            .contact-links a, .contact-links p { padding: 0.35rem 0; }
+            .terminal-title { position: static; transform: none; margin-left: auto; font-size: 0.7rem; }
+            .admin-grid > div:last-child .btn { width: 100%; }
+        }
+    </style>
 </head>
 <body>
     <canvas id="bg-canvas"></canvas>
@@ -293,7 +323,7 @@
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-            const nodeCount = 90;
+            const nodeCount = window.innerWidth < 768 ? 40 : 90;
             const nodeGeometry = new THREE.BufferGeometry();
             const nodePositions = new Float32Array(nodeCount * 3);
             const nodeVelocities = [];
@@ -378,7 +408,7 @@
                 }
                 nodeGeometry.attributes.position.needsUpdate = true;
 
-                if (lineSegments) scene.remove(lineSegments);
+                if (lineSegments) { scene.remove(lineSegments); lineSegments.geometry.dispose(); }
                 const lineGeo = new THREE.BufferGeometry();
                 lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(lineCoords, 3));
                 lineSegments = new THREE.LineSegments(lineGeo, lineMaterial);
