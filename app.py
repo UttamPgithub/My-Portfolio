@@ -6,6 +6,8 @@ from functools import wraps
 from flask import (
     Flask, render_template, request, redirect, url_for, session, flash
 )
+import shutil
+
 from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
@@ -35,21 +37,35 @@ app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 # Set max file size limit to 50MB
 app.config["MAX_CONTENT_LENGTH"] = 50 * 1024 * 1024
 
+DATA_FILE = "profile.json"
+TMP_DATA_FILE = "/tmp/profile.json"
 
 def allowed_file(filename):
     return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
 
 
+
+
+def _get_data_file():
+  if os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"):
+    if not os.path.exists(TMP_DATA_FILE) and os.path.exists(DATA_FILE):
+      shutil.copy(DATA_FILE, TMP_DATA_FILE)
+    return TMP_DATA_FILE
+  return DATA_FILE
+
+
 def load_profile():
-    if os.path.exists(DATA_FILE):
-        with open(DATA_FILE, "r", encoding="utf-8") as f:
-            return json.load(f)
-    return {}
+  path = _get_data_file()
+  if os.path.exists(path):
+    with open(path, "r", encoding="utf-8") as f:
+      return json.load(f)
+  return {}
 
 
 def save_profile(data):
-    with open(DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
+  path = _get_data_file()
+  with open(path, "w", encoding="utf-8") as f:
+    json.dump(data, f, indent=2, ensure_ascii=False)
 
 
 @app.context_processor
