@@ -8,6 +8,15 @@ from flask import (
 )
 from werkzeug.utils import secure_filename
 
+import os
+
+if os.environ.get("VERCEL"):
+    UPLOAD_FOLDER = "/tmp/uploads"
+else:
+    UPLOAD_FOLDER = "static/uploads"  # or your existing path
+
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "super-secret-key-change-this-in-production")
 
