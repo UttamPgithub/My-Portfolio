@@ -8,15 +8,6 @@ from flask import (
 )
 from werkzeug.utils import secure_filename
 
-import os
-
-if os.environ.get("VERCEL"):
-    UPLOAD_FOLDER = "/tmp/uploads"
-else:
-    UPLOAD_FOLDER = "static/uploads"  # or your existing path
-
-os.makedirs(UPLOAD_FOLDER, exist_ok=True)
-
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "super-secret-key-change-this-in-production")
 
@@ -25,14 +16,24 @@ ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "admin")
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "your_secure_password")
 
 DATA_FILE = "profile.json"
-UPLOAD_FOLDER = os.path.join("static", "uploads", "videos")
 ALLOWED_EXTENSIONS = {"mp4", "webm", "ogg", "mov"}
+
+# Use /tmp on Vercel (the only writable directory), static/uploads/videos locally
+if os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"):
+    UPLOAD_FOLDER = "/tmp/uploads/videos"
+else:
+    UPLOAD_FOLDER = os.path.join("static", "uploads", "videos")
+
+try:
+    os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+except OSError:
+    # Fallback if filesystem is read-only
+    UPLOAD_FOLDER = "/tmp/uploads/videos"
+    os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 # Set max file size limit to 50MB
 app.config["MAX_CONTENT_LENGTH"] = 50 * 1024 * 1024
-
-os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 
 def allowed_file(filename):
